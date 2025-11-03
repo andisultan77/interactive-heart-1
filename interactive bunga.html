@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glowing Heart - Tugas Dosen (Final)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet"> <!-- Font romantis -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #000; /* Latar hitam */
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            transition: background 0.5s ease;
+        }
+
+        body.dark {
+            background: #000; /* Tetap hitam di mode dark */
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 5; /* Di atas sakura */
+        }
+
+        .heart {
+            width: 300px;
+            height: 270px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.5));
+            position: relative;
+            z-index: 1;
+        }
+
+        .heart svg {
+            width: 100%;
+            height: 100%;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .heart.beating svg {
+            animation: beat 0.8s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+        }
+
+        .heart:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 40px rgba(255, 0, 0, 1));
+        }
+
+        @keyframes glow {
+            0% {
+                filter: drop-shadow(0 0 30px rgba(255, 0, 0, 0.8)) drop-shadow(0 0 60px rgba(255, 0, 0, 0.4)) drop-shadow(0 0 90px rgba(255, 0, 0, 0.2));
+            }
+            100% {
+                filter: drop-shadow(0 0 50px rgba(255, 105, 180, 1)) drop-shadow(0 0 100px rgba(255, 105, 180, 0.6)) drop-shadow(0 0 150px rgba(255, 105, 180, 0.3));
+            }
+        }
+
+        @keyframes beat {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            25% {
+                transform: scale(1.1) rotate(5deg);
+                opacity: 0.9;
+            }
+            50% {
+                transform: scale(1.2) rotate(-5deg);
+                opacity: 0.8;
+            }
+            75% {
+                transform: scale(1.1) rotate(5deg);
+                opacity: 0.9;
+            }
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particle 1s ease-out forwards;
+        }
+
+        @keyframes particle {
+            0% {
+                opacity: 1;
+                transform: scale(0) translateY(0);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1) translateY(-50px);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0) translateY(-100px);
+            }
+        }
+
+        .love-text {
+            position: fixed;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            color: #ff6b6b;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 40px rgba(255, 105, 180, 0.6), 0 0 60px rgba(255, 20, 147, 0.4);
+            opacity: 0;
+            animation: loveAppear 2s ease-out forwards;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes loveAppear {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) translateY(20px) scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) translateY(-10px) scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) translateY(0) scale(1);
+            }
+        }
+
+        .toggle-mode {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: background 0.3s;
+            z-index: 15;
+        }
+
+        .toggle-mode:hover {
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .idle-beat svg {
+            animation: idleBeat 3s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes idleBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Bunga Sakura Berguguran */
+        .sakura {
+            position: absolute;
+            top: -10px;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #ffb3ba, #ffdfba, #ffffba);
+            border-radius: 50% 0 50% 50%;
+            box-shadow: 0 0 10px rgba(255, 179, 186, 0.8), 0 0 20px rgba(255, 223, 186, 0.6), 0 0 30px rgba(255, 255, 186, 0.4); /* Glow effect */
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        .sakura:nth-child(odd) {
+            animation-duration: 10s;
+            animation-delay: 0s;
+        }
+
+        .sakura:nth-child(even) {
+            animation-duration: 15s;
+            animation-delay: 5s;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .heart {
+                width: 250px;
+                height: 225px;
+            }
+            .love-text {
+                font-size: 36px;
+            }
+            .sakura {
+                width: 15px;
+                height: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Bunga Sakura -->
+    <div class="sakura" style="left: 2%; animation-delay: 0s;"></div>
+    <div class="sakura" style="left: 5%; animation-delay: 0.5s;"></div>
+    <div class="sakura" style="left: 8%; animation-delay: 1s;"></div>
+    <div class="sakura" style="left: 11%; animation-delay: 1.5s;"></div>
+    <div class="sakura" style="left: 14%; animation-delay: 2s;"></div>
+    <div class="sakura" style="left: 17%; animation-delay: 2.5s;"></div>
+    <div class="sakura" style="left: 20%; animation-delay: 3s;"></div>
+    <div class="sakura" style="left: 23%; animation-delay: 3.5s;"></div>
+    <div class="sakura" style="left: 26%; animation-delay: 4s;"></div>
+    <div class="sakura" style="left: 29%; animation-delay: 4.5s;"></div>
+    <div class="sakura" style="left: 32%; animation-delay: 5s;"></div>
+    <div class="sakura" style="left: 35%; animation-delay: 5.5s;"></div>
+    <div class="sakura" style="left: 38%; animation-delay: 6s;"></div>
+    <div class="sakura" style="left: 41%; animation-delay: 6.5s;"></div>
+    <div class="sakura" style="left: 44%; animation-delay: 7s;"></div>
+    <div class="sakura" style="left: 47%; animation-delay: 7.5s;"></div>
+    <div class="sakura" style="left: 50%; animation-delay: 8s;"></div>
+    <div class="sakura" style="left: 53%; animation-delay: 8.5s;"></div>
+    <div class="sakura" style="left: 56%; animation-delay: 9s;"></div>
+    <div class="sakura" style="left: 59%; animation-delay: 9.5s;"></div>
+    <div class="sakura" style="left: 62%; animation-delay: 10s;"></div>
+    <div class="sakura" style="left: 65%; animation-delay: 10.5s;"></div>
+    <div class="sakura" style="left: 68%; animation-delay: 11s;"></div>
+    <div class="sakura" style="left: 71%; animation-delay: 11.5s;"></div>
+    <div class="sakura" style="left: 74%; animation-delay: 12s;"></div>
+    <div class="sakura" style="left: 77%; animation-delay: 12.5s;"></div>
+    <div class="sakura" style="left: 80%; animation-delay: 13s;"></div>
+    <div class="sakura" style="left: 83%; animation-delay: 13.5s;"></div>
+    <div class="sakura" style="left: 86%; animation-delay: 14s;"></div>
+    <div class="sakura" style="left: 89%; animation-delay: 14.5s;"></div>
+    <div class="sakura" style="left: 92%; animation-delay: 15s;"></div>
+    <div class="sakura" style="left: 95%; animation-delay: 15.5s;"></div>
+    <div class="sakura" style="left: 98%; animation-delay: 16s;"></div>
+    <div class="sakura" style="left: 4%; animation-delay: 16.5s;"></div>
+    <div class="sakura" style="left: 12%; animation-delay: 17s;"></div>
+    <div class="sakura" style="left: 22%; animation-delay: 17.5s;"></div>
+    <div class="sakura" style="left: 34%; animation-delay: 18s;"></div>
+    <div class="sakura" style="left: 46%; animation-delay: 18.5s;"></div>
+    <div class="sakura" style="left: 58%; animation-delay: 19s;"></div>
+    <div class="sakura" style="left: 70%; animation-delay: 19.5s;"></div>
+    <div class="sakura" style="left: 82%; animation-delay: 20s;"></div>
+    <div class="sakura" style="left: 94%; animation-delay: 20.5s;"></div>
+    <div class="sakura" style="left: 7%; animation-delay: 21s;"></div>
+    <div class="sakura" style="left: 18%; animation-delay: 21.5s;"></div>
+    <div class="sakura" style="left: 28%; animation-delay: 22s;"></div>
+    <div class="sakura" style="left: 39%; animation-delay: 22.5s;"></div>
+    <div class="sakura" style="left: 51%; animation-delay: 23s;"></div>
+    <div class="sakura" style="left: 63%; animation-delay: 23.5s;"></div>
+    <div class="sakura" style="left: 75%; animation-delay: 24s;"></div>
+    <div class="sakura" style="left: 87%; animation-delay: 24.5s;"></div>
+
+    <div class="container">
+        <div class="heart idle-beat" id="heart" onclick="toggleBeat()">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="url(#heartGradient)" stroke="#ff6b6b" stroke-width="1"/>
+                <defs>
+                    <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ff6b6b;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#feca57;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ff9ff3;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+    </div>
+
+    <script>
+        const heart = document.getElementById('heart');
+        let isBeating = false;
+        let audioContext;
+        let oscillator;
+        let loveText;
+
+        // Fungsi toggle detak dan munculkan "I love you"
+        function toggleBeat() {
+            console.log('toggleBeat called'); // Debug
+            isBeating = !isBeating;
+            if (isBeating) {
+                heart.classList.add('beating');
+                playHeartbeatSound();
+                createParticles();
+                showLoveText();
+            } else {
+                heart.classList.remove('beating');
+                stopHeartbeatSound();
+                hideLoveText();
+            }
+        }
+
+        // Fungsi munculkan teks "I love you"
+        function showLoveText() {
+            console.log('showLoveText called'); // Debug
+            if (!loveText) {
+                loveText = document.createElement('div');
+                loveText.classList.add('love-text');
+                loveText.textContent = 'I love you';
+                document.body.appendChild(loveText); // Tambahkan ke body, bukan container
+                console.log('loveText created and appended'); // Debug
+            }
+            // Force reflow untuk memastikan animasi berjalan
+            void loveText.offsetWidth;
+            loveText.style.opacity = '1';
+            loveText.style.animation = 'loveAppear 2s ease-out forwards';
+            console.log('loveText opacity set to 1'); // Debug
+        }
+
+        // Fungsi sembunyikan teks "I love you"
+        function hideLoveText() {
+            console.log('hideLoveText called'); // Debug
+            if (loveText) {
+                loveText.style.opacity = '0';
+            }
+        }
+
+        // Fungsi suara detak jantung (simulasi dengan Web Audio API)
+        function playHeartbeatSound() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.frequency.setValueAtTime(100, audioContext.currentTime);
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+
+            oscillator.start();
+            setTimeout(() => oscillator.stop(), 1000); // Detak selama 1 detik
+        }
+
+        function stopHeartbeatSound() {
+            if (oscillator) {
+                oscillator.stop();
+            }
+        }
+
+        // Fungsi partikel saat detak
+        function createParticles() {
+            for (let i = 0; i < 10; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 300 + 'px';
+                particle.style.top = Math.random() * 270 + 'px';
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 1000);
+            }
+        }
+
+        // Animasi idle (detak pelan otomatis)
+        setInterval(() => {
+            if (!isBeating) {
+                heart.classList.add('idle-beat');
+                setTimeout(() => heart.classList.remove('idle-beat'), 3000);
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
